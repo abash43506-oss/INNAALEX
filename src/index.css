@@ -1,0 +1,125 @@
+:root {
+  /* Color Palette - Swiss Industrial */
+  --color-bg: #EDEDED;
+  /* Cool light grey */
+  --color-text-primary: #000000;
+  /* Pure Black */
+  --color-text-secondary: #000000;
+  /* Black for secondary too, just smaller */
+  --color-grid-line: rgba(0, 0, 0, 0.15);
+  /* Visible functional lines */
+  --color-accent: #000000;
+
+  /* Typography */
+  --font-display: 'Anton', sans-serif;
+  --font-tech: 'Space Mono', monospace;
+
+  /* Spacing */
+  --spacing-sm: 12px;
+  --spacing-md: 24px;
+  --spacing-lg: 48px;
+  --spacing-xl: 120px;
+  /* Huge spacing */
+}
+
+/* Reset & Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-tech);
+  /* Default to mono for details */
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  /* Prevent horizontal scroll from massive text */
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+a:hover {
+  border-bottom-color: currentColor;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Typography Utilities */
+.text-display {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 15vw, 12rem);
+  /* Massive responsive text */
+  line-height: 0.85;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.text-tech {
+  font-family: var(--font-tech);
+  font-size: 0.85rem;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* Layout Utilities */
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0;
+  /* Grid goes edge to edge mostly */
+}
+
+.grid-row {
+  border-bottom: 1px solid var(--color-grid-line);
+  padding: var(--spacing-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .grid-row {
+    padding: var(--spacing-md);
+  }
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+/* Specific component tweaks */
+button:active {
+  transform: translateY(2px);
+}
+
+@media print {
+  .grid-row {
+    border-color: black;
+  }
+
+  button {
+    display: none;
+  }
+
+  body {
+    background: white;
+  }
+}
